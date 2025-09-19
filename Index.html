@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Love Letter</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: "Cursive", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .letter {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 {
+      color: crimson;
+      font-size: 2.5rem;
+    }
+
+    p {
+      color: #333;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: crimson;
+      font-size: 24px;
+      animation: floatUp 6s infinite ease-in;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Music button */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: crimson;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="letter">
+    <h1>💌 To My Love 💌</h1>
+    <p>Since the day you came into my life, everything has changed for the better.</p>
+    <p>You are my sunshine ☀️, my happiness 🌸, and my forever ❤️.</p>
+    <p>I love you endlessly. 💕</p>
+  </div>
+
+  <!-- Hearts floating -->
+  <div class="heart" style="left: 10%; animation-delay: 0s;">❤</div>
+  <div class="heart" style="left: 30%; animation-delay: 2s;">❤</div>
+  <div class="heart" style="left: 50%; animation-delay: 4s;">❤</div>
+  <div class="heart" style="left: 70%; animation-delay: 1s;">❤</div>
+  <div class="heart" style="left: 90%; animation-delay: 3s;">❤</div>
+
+  <!-- Music -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+  </audio>
+
+  <button class="music-btn" onclick="toggleMusic()">🔊</button>
+
+  <script>
+    const music = document.getElementById("bg-music");
+    const btn = document.querySelector(".music-btn");
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play();
+        btn.textContent = "🔊";
+      } else {
+        music.pause();
+        btn.textContent = "🔇";
+      }
+    }
+  </script>
+</body>
+<
